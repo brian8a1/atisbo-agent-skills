@@ -1,0 +1,13 @@
+interface:
+  display_name: "Atisbo Solution Spec"
+  short_description: "Complete a draft Solution from the problem document"
+  default_prompt: "Use $solution-spec to complete this draft Solution from its Opportunity's problem document."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "atisbo"
+      description: "Atisbo Signals, Opportunities, Backlog, Decisions, and Outcomes"
+      transport: "streamable_http"
+      url: "https://app.atisbo.dev/api/mcp"
+policy:
+  allow_implicit_invocation: true

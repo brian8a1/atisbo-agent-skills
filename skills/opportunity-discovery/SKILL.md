@@ -34,7 +34,7 @@ The problem document is not a form to fill. It is what is left on the page after
 - You never write the Opportunity's summary; it follows the document.
 - A deduplicated piece and a piece judged redundant do not count toward the reach the system reports: say that when your count differs from it.
 
-**Before and after.** `signal-review` leaves one problem per Opportunity; this skill leaves it understood. `opportunity-decision` then chooses a response, and an agent key cannot create a Solution on an Opportunity whose document is incomplete.
+**Before and after.** `work-queue` or a person sends you here; `signal-review` leaves one problem per Opportunity and this skill leaves it understood. `solution-spec` then writes the response case by case (or `opportunity-decision` when the choice is the team's), and an agent key cannot create or complete a Solution on an Opportunity whose document is incomplete.
 
 ## Result
 

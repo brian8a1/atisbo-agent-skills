@@ -48,7 +48,7 @@ one of them, it is deliberate — do not work around it by inventing parameters.
 
 ## Skills and when each one fires
 
-The nine skills in `skills/` are independent entry points into interactions a team already
+The twelve skills in `skills/` are independent entry points into interactions a team already
 has — not a pipeline, and not a substitute for the user's own planning, design, coding,
 testing, or review tools.
 
@@ -57,10 +57,13 @@ testing, or review tools.
 | `signal-intake` | The user has feedback, interview notes, an incident, metric, or document that should become Atisbo evidence or reusable Knowledge |
 | `signal-review` | Evidence already captured needs classification, regrouping, splitting, combining, or a deal-breaker call |
 | `product-review` | A weekly, roadmap, or portfolio review needs what changed, what is blocked, and what awaits measurement |
+| `work-queue` | An agent starts with no specific item, or is asked what is next or to work the backlog; each row is routed to its step |
 | `opportunity-discovery` | An Opportunity has no problem document, or one of an older form, or came back after an attempt, and someone is about to answer it |
+| `solution-spec` | A draft Solution has no complete brief, or its Opportunity's problem document just became complete |
 | `opportunity-decision` | Someone is choosing a response to one Opportunity and must leave the reasoning behind |
 | `backlog-brief` | Work is beginning on one Backlog item and needs its problem, evidence, decision, and constraints |
 | `agent-dispatch` | Someone asks what Backlog work a coding agent could take, before handing implementation over |
+| `delivery-validation` | A delivery waits for its receipt, or an item sits In Review unchecked; run it as a different agent from the implementer |
 | `handoff` | A design or code change is ready for human review and belongs on its existing Solution thread |
 | `outcome` | A launched Solution has post-launch evidence to compare against the expectation recorded when it was created |
 

@@ -1,41 +1,37 @@
 ---
 name: handoff
-description: Hand a completed design or code change back to the existing Atisbo Backlog item for human review. Use when a designer has a reviewable artifact or an engineer has a PR, commit, checks, implementation summary, blocker, or technical decision that teammates need in Atisbo and the item should move to In Review.
+description: Hand completed work back to its existing Atisbo Solution for review — the coverage declared, the delivery receipt recorded, and the item moved to In Review in one call. Use when a PR, a design or another artifact is ready for human review and belongs on a Solution that already exists.
 compatibility: Needs an Atisbo workspace connection over Streamable HTTP MCP (https://app.atisbo.dev/api/mcp) with a Bearer API key generated in the Atisbo app under Settings > Account > Connect agents. Requires network access.
 ---
 
 # Hand completed work to In Review
 
-Connect the artifact the user already produced to the Atisbo Backlog. Verify with the user's native tools; Atisbo preserves the product thread and review state.
+Connect the artifact the user already produced to the Atisbo Backlog. Verify with the user's native tools; Atisbo preserves the product thread, the traceability and the review state.
 
 ## Procedure
 
-1. Inspect the current artifact with available tools:
-   - For code, read the diff/PR, repository instructions, tests, checks, migrations, and deployment risk.
-   - For design, inspect the supplied file/link/export and identify the decisions, changed behavior, open questions, and review status.
-2. Resolve the existing `SEN-{n}` or Solution with `atisbo_lookup`. Confirm it is the work this artifact addresses and read recent comments for changed constraints.
-3. Summarize observable behavior, material tradeoffs, verification performed, unresolved risks, and the artifact URL/reference. Do not paste a terminal log.
-4. **Ask what the launch needs beyond the merge**, and record the answers that exist. Not all apply every time; naming the ones that do not is part of the handoff:
-   - can the expected result actually be observed — is the behaviour instrumented, or will the Outcome be unmeasurable;
-   - who outside the team has to know before users see this — support, sales, marketing, or nobody;
-   - who is exposed to it first — a small internal group, selected accounts, a share of traffic, or everyone at once;
-   - what would make this reversible if it goes wrong.
-   An unmeasurable launch is not a blocker to raise later; it is a blocker now, because the loop cannot close without it.
-5. Use `atisbo_decide mode=update_solution` to post the handoff. Move the Solution to **In Review** only when the artifact is genuinely ready for a human.
-   **Human-summary-first.** Open the handoff comment with 2-4 plain-language sentences — what changed, why it matters, what a reviewer needs to know — before any file:line citation, commit SHA, or log excerpt. No jargon-first openers, no ALL-CAPS emphasis, no unlabeled bullet fragment as the first line. Put the technical detail under its own `## Detalle técnico` heading at the end of the comment; it renders collapsed by default and a reviewer expands it, but the raw comment still carries all of it. Forward-only — do not rewrite past comments to match this.
-6. Use `atisbo_decide mode=log_decision` only for a technical or design choice that materially changes product behavior or future constraints.
-7. Re-read the item and report its final state and reviewer questions.
+1. Inspect the artifact with the tools at hand. For code, read the diff or PR, the checks, migrations and deployment risk. For design, inspect the file or export and identify the changed behaviour, the open questions and the review status.
+2. Resolve the existing `SEN-{n}` or Solution with `atisbo_lookup` and read `mode=implementation_context` and recent comments for changed constraints. Confirm it is the work this artifact addresses.
+3. Summarize the observable behaviour per case, the trade-offs, the verification you performed, the open risks and the artifact reference. Do not paste a terminal log.
+4. **Ask what the launch needs beyond the merge**, and record the answers that exist; naming the ones that do not apply is part of the handoff:
+   - can the expected result be observed, or will the Outcome be unmeasurable;
+   - who outside the team must know before users see it;
+   - who is exposed first, and what makes it reversible.
+   An unmeasurable launch is a blocker now, because the loop cannot close without it.
+5. **Deliver in one call** with `atisbo_decide mode=deliver`: the coverage patch, the coverage declaration (`check_coverage` fields), the delivery receipt and the hand-off (comment, PR URL, `lifecycle=IN_REVIEW`). It answers `delivered=true`, or false with every blocker; recorded steps stay, so fix and re-send. The receipt does not resolve while a case is undeclared or while a case declared covered has no criterion naming its id.
+   The comment opens with 2-4 plain sentences (what changed, why it matters, what a reviewer must know); file and line detail goes under a `## Detalle técnico` heading at the end.
+6. Delivery stops at **In Review** by design. A reviewer verifies in production and launches with `mode=update_solution lifecycle=LAUNCHED`; the launch gate checks the receipt against the current commit. `delivery-validation` produces that receipt when someone else must.
+7. Use `atisbo_decide mode=log_decision` only for a technical or design choice that changes product behaviour or future constraints. Re-read the item and report its state.
 
 ## Guardrails
 
-- Do not claim Atisbo validated code, tests, accessibility, security, or design quality.
-- Do not treat the launch questions as a checklist to satisfy. Report the ones that do not apply as not applicable, and never invent an audience or a rollout plan the human did not choose.
-- Do not create a new Opportunity or Solution to represent the artifact; attach it to the existing Backlog item.
-- Product Coverage is an optional advanced traceability check, not a substitute for native review and not a mandatory pipeline stage.
-- In Review requires human approval. A PR, merge, design link, or deployment is not an Outcome.
+- Do not claim Atisbo validated code, tests, accessibility, security or design quality.
+- Report launch questions that do not apply as not applicable; never invent an audience or a rollout.
+- Do not create a new Opportunity or Solution for the artifact; attach it to the existing item.
+- In Review needs a person's approval. A PR, a merge, a design link and a deployment are not an Outcome.
 
-**Before and after.** You close what was dispatched or picked up from a brief. Whether the result can be observed at all is decided here, not later: Outcome cannot close a loop that nobody instrumented.
+**Before and after.** You close what `agent-dispatch` handed over and `backlog-brief` loaded, against the criteria `solution-spec` wrote. Whether the result can be observed is decided here, not later.
 
 ## Result
 
-Return the Atisbo item, artifact link, checks/review evidence, material decisions, whether the result is measurable, who still needs to know, open risks, and confirmed **In Review** state.
+Return the Atisbo item, the artifact link, the coverage and receipt state, the checks you ran, the material decisions, whether the result is measurable, who still needs to know, the open risks and the confirmed In Review state.

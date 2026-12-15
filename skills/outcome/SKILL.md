@@ -18,6 +18,7 @@ Close the loop only with observed evidence. Output such as a design, PR, merge, 
 5. Check the side effect, not only the target. Ask what the recorded expectation said must not get worse, and look for it — a target measure that moved while a neighbouring one broke is not a success. Ask the same about newer Signals on the parent Opportunity.
 6. Compare evidence with the expectation and propose one classification: `success`, `partial`, `miss`, or `unexpected`.
 7. Stop when the window is incomplete or evidence is insufficient. State exactly what and when to measure next.
+   **Two different jobs reach this skill from the queue.** `record_outcome` is the one mechanical closure an agent may carry: you are an *independent verifier*, you run the fixed verification recipe recorded with the delivery, and you record `success` only when every step is green. Anything ambiguous, failed or regressed is not yours to record: it goes to the person as `review_outcome` with what you saw. `review_outcome` is the person's surface for judging an Outcome.
 8. After human confirmation, call `atisbo_decide` with `mode: record_outcome`, the before/after values when available, and concise learning notes.
    **Human-summary-first.** Open the learning notes with 2-4 plain-language sentences — what was observed, why it matters, what it means for the next step — before any metric dump or query output. No jargon-first openers, no ALL-CAPS emphasis. Put raw evidence/numbers under a `## Detalle técnico` heading at the end; it renders collapsed by default, and the raw notes still carry everything. Forward-only — do not rewrite past Outcomes to match this.
 9. **Ask what happens next and record it.** There are four answers and they are mutually exclusive:
@@ -34,9 +35,10 @@ Close the loop only with observed evidence. Output such as a design, PR, merge, 
 - More adoption is not automatically good. A feature that is used more may mean users are stuck, retrying, or being pushed — read the direction of the evidence, not only its volume.
 - Preserve contradictory evidence and confounders.
 - Do not rewrite the historical Solution to make the Outcome look better.
-- Create a follow-up Solution only through a separate Opportunity Decision — including when the branch chosen is "try a different solution".
+- Create a follow-up Solution only after the branch is recorded, and through `solution-spec` (or `opportunity-decision` when the choice is the team's) — including when the branch is "try a different solution". On an Opportunity that already closed, do not create work yourself: surface it to the person, whose try-again flow reopens it.
+- When the queue row is `review_decision`, an Outcome was recorded as non-success with no branch after it: the branch is what is missing.
 
-**Before and after.** You grade against the expectation recorded when the Solution was created — that is why it must be read before any result. The branch you record reopens an Opportunity Decision when it is another solution or another problem, which is how the cycle continues instead of ending.
+**Before and after.** You grade against the expectation recorded when the Solution was created — that is why it must be read before any result. The branch you record reopens `solution-spec` (another solution) or `opportunity-discovery` (another problem), which is how the cycle continues instead of ending.
 
 ## Result
 

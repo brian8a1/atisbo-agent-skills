@@ -6,13 +6,13 @@ compatibility: Needs an Atisbo workspace connection over Streamable HTTP MCP (ht
 
 # Make an Opportunity decision
 
-Help the human choose a response to a confirmed Opportunity. Atisbo supplies evidence and memory; the human retains authority.
+Help the human choose a response to a confirmed Opportunity when the choice is theirs: several materially different responses, a trade-off a person owns, or a `pm_exception`. When the response is already clear and only has to be written down, `solution-spec` completes the Solution from the problem document instead. Atisbo supplies evidence and memory; the human retains authority.
 
 ## Procedure
 
-1. Resolve the Opportunity with `atisbo_lookup`. Read its detail, related Solutions, relevant Living Document, recent Decisions, and only the cited raw Signals needed to judge the choice. **Verify the premise before trusting it** — a claim's own framing can be wrong (a field it says is missing already exists, a bug it describes was already fixed elsewhere). If the premise doesn't hold, that is the finding: say so and stop, don't propose a response to a problem that isn't real.
+1. Resolve the Opportunity with `atisbo_lookup` and read its **problem document** first (`mode=knowledge` scope claim, then `mode=open ref=document://<id>`): what happens, its cases, its reach and what is still open. If it is missing or incomplete, go to `opportunity-discovery` before choosing anything. Then read related Solutions, recent Decisions, and only the cited raw Signals needed to judge the choice. **Verify the premise before trusting it** — a claim's own framing can be wrong (a field it says is missing already exists, a bug it describes was already fixed elsewhere). If the premise doesn't hold, that is the finding: say so and stop, don't propose a response to a problem that isn't real.
 2. **Size it with `atisbo_analyze`, don't reason from one item.** This is the default, not a conditional step. Get a real count: how many times has this actually happened, over what window, how many entities does it touch. "Happened once, urgently" and "happens constantly, quietly" are different problems that call for different responses, and a single Signal cannot tell you which one you have.
-3. **Sharpen the problem before proposing anything.** State it in the user's terms, not the product's:
+3. **Sharpen only what the problem document leaves open.** The document already states the problem, its cases and its cause; do not re-derive them. State what is still missing in the user's terms, not the product's:
    - the job: when [circumstance], the user is trying to [job], so that [outcome], without [pain];
    - the segment by behaviour, not demographics — read account, signal origin, modality and recency from the evidence, and name the behaviour the affected users share;
    - the root cause you believe is behind it, and which cited evidence supports it — trace it back to where it actually starts, not to the nearest symptom, and name what else could break or improve from the same fix.
@@ -46,7 +46,7 @@ Help the human choose a response to a confirmed Opportunity. Atisbo supplies evi
 - Do not erase contradictory evidence or rejected alternatives.
 - Use `atisbo_map` only when the confirmed decision changes a Group, node, anchor, or metric relationship.
 
-**Before and after.** You judge evidence that Signal Review already grouped. What you record here is read three times later: by Agent Dispatch before handing the work over, by Backlog Brief when someone picks it up, and by Outcome to grade the result against a measure that already existed. An unrecorded expectation is not a gap in this step — it is a missing input in the next three.
+**Before and after.** You judge a problem that Opportunity Discovery already wrote down. What you record here is read later by `solution-spec` and Agent Dispatch before work is handed over, by Backlog Brief when someone picks it up, and by Outcome to grade the result against a measure that already existed. An unrecorded expectation is not a gap in this step — it is a missing input in the next three.
 
 ## Result
 

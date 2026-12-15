@@ -21,14 +21,32 @@ Atisbo lives at [atisbo.dev](https://atisbo.dev). Agents connect through its MCP
 | `signal-intake` | Add interview notes, feedback, an incident, metric, or document | Signal, Knowledge, or Living Document evidence |
 | `signal-review` | Review evidence already captured | Correct classification and Opportunity grouping |
 | `product-review` | Prepare a weekly, roadmap, or backlog review | Read-only agenda with decisions and owner questions |
+| `work-queue` | Work or drain the backlog, review every Opportunity | Each queue row routed to its step; what is a person's left to them |
 | `opportunity-discovery` | Understand one Opportunity before anyone answers it | Problem document, or the Opportunity closed as noise with its reason |
+| `solution-spec` | Turn a draft Solution into a complete one | Response per case, criteria naming each case, coverage declared |
 | `opportunity-decision` | Decide what to do about one Opportunity | Confirmed Decision and optional Solution in Backlog |
 | `backlog-brief` | Begin work on a SEN item, design, issue, or branch | Role-adapted context from its Living Document and evidence |
 | `agent-dispatch` | Give implementation work to a coding agent | Dispatched items with briefs, plus what still needs the human |
 | `handoff` | Return a design or PR for review | Artifact summary on the Solution thread and In Review state |
+| `delivery-validation` | Check a delivery against its criteria, cold | Per-criterion receipt exercised in the running product |
 | `outcome` | Review a launched Solution after observation | Success, partial, miss, or unexpected Outcome |
 
 These are independent entry points, not a mandatory pipeline. Enter wherever the real work is.
+
+## The flow an agent walks
+
+When an agent carries the work, the skills chain in this order. Each step writes what the next one reads, and each step has one owner: the product checks what it can check (every piece placed, every case declared, every criterion naming its case, the receipt against the current commit); the skill carries the craft the product cannot check.
+
+1. **`work-queue`** reads the one ordered list and routes each row. It leaves to the person what is theirs.
+2. **`opportunity-discovery`** decides whether an Opportunity is worth it, investigates until the problem is understood, and writes the **problem document**: an explanation for a person, the cases with their cause, every piece of Evidence placed.
+3. **`solution-spec`** completes the draft Solution **from that document**: a response per case, a criterion for each covered case that names its id, the alternatives ruled out, and the coverage declared. A case is covered or out of scope with a reason; none disappears.
+4. **`agent-dispatch`** takes the Solution (a hold with a token) once it is decided, not merely written.
+5. **`backlog-brief`** loads the context: the **Solution document and the problem document first**, then evidence, related documents, similar Opportunities, earlier attempts and Decisions as the work needs them.
+6. The agent does the work in its own repository, then **`handoff`** delivers: coverage, receipt and In Review in one call.
+7. **`delivery-validation`**, run by a different agent, exercises each criterion in the running product and records the receipt.
+8. A person launches it. **`outcome`** grades it against the expectation recorded in step 3; the branch it records sends the cycle back to step 3 (another solution) or step 2 (another problem).
+
+`signal-intake` and `signal-review` feed step 2; `opportunity-decision` is the person's side of step 3 when the response is theirs to choose; `product-review` reads all of it.
 
 ## What each step leaves for the next one
 
@@ -59,6 +77,8 @@ result → the next branch, which reopens a decision rather than ending anything
 - `opportunity-discovery` before choosing a response, to understand the problem first.
 - `opportunity-decision` when choosing a response and recording why.
 - `backlog-brief` before continuing one Solution.
+- `work-queue` to see what needs work and what is waiting on you.
+- `solution-spec` to complete a draft Solution from its problem document.
 - `agent-dispatch` to hand ready work to a coding agent and keep the rest.
 - `outcome` after a Done Solution has enough evidence.
 
@@ -76,6 +96,7 @@ result → the next branch, which reopens a decision rather than ending anything
 - `backlog-brief` before working from an issue, branch, or SEN item.
 - `agent-dispatch` to pick up work already cleared for implementation.
 - `handoff` when a PR and its checks are ready for human review.
+- `delivery-validation` to check a delivery cold, against its criteria.
 - `outcome` when technical or product metrics show what happened after launch.
 
 ## MCP relationship

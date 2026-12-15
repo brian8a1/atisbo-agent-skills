@@ -1,34 +1,36 @@
 ---
 name: backlog-brief
-description: Brief a product manager, designer, or engineer who is beginning work on one Atisbo Backlog item. Use when the user names a SEN reference, Opportunity, Solution, issue, branch, design task, or current work item and needs the relevant problem, Signals, Decision, Living Document, constraints, contradictions, and success expectation without an invented implementation workflow.
+description: Load the context to work one Atisbo Backlog item — read its Solution document and its Opportunity's problem document first, then pull evidence, related documents, earlier attempts and Decisions only as the work needs them. Use when the user or the queue names a SEN reference, Opportunity, Solution, issue, branch or design task and the work is about to start, for a person or an agent.
 compatibility: Needs an Atisbo workspace connection over Streamable HTTP MCP (https://app.atisbo.dev/api/mcp) with a Bearer API key generated in the Atisbo app under Settings > Account > Connect agents. Requires network access.
 ---
 
-# Brief one Backlog item
+# Load the context for one Backlog item
 
-Bring the product context for the current work into the user's existing design or engineering workflow. Stay read-only unless the user explicitly asks the agent to take ownership.
+Two documents carry the whole item: the **Solution document** (what will be done, what proves it, what was ruled out) and the Opportunity's **problem document** (what happens, in which cases, what is known and what is open). Read both before anything else. Everything else is pulled on demand, so you read what the work needs and nothing more.
 
 ## Procedure
 
-1. Resolve a supplied `SEN-{n}`, UUID, title, issue, or branch reference with `atisbo_lookup`. If no item is supplied, query `mode: work_queue` and ask the user to select rather than silently taking work.
-2. Read the Solution, parent Opportunity, relevant Living Document, recent Decisions/comments, and cited Signals needed to understand conflicts or constraints.
-3. Lead with what was already decided and what was already ruled out: the recorded hypothesis and success measure, the alternatives considered and why they lost, and — when an earlier attempt exists — its Outcome and the branch chosen afterwards. Someone who does not know what was rejected re-proposes it, and someone who does not know the success measure builds toward a different one. When the item carries no recorded expectation, say so plainly; that is a question for the human, not a gap to fill in.
-4. Adapt the brief to the work already in front of the user:
-   - Product manager: evidence, alternatives, decision gaps, ownership, and state.
-   - Designer: affected user/context, observed behavior, contradictions, constraints, and unresolved product questions.
-   - Engineer: expected observable behavior, product rationale, constraints, prior decisions, risks, and questions requiring product authority.
-5. If the user explicitly asks to take an **Active** item, use `atisbo_decide mode=update_solution` to assign it to the current agent and post one concise start comment. **Human-summary-first:** the comment leads with a plain-language sentence or two, not a jargon-first opener — if it needs technical detail, put that under a `## Detalle técnico` heading at the end (collapsed by default in the dashboard, still fully present in the raw comment). Forward-only — do not rewrite past comments.
-6. Hand control back to the user's normal tools and repository/design conventions. Do not manufacture Atisbo-specific working files.
+1. Resolve a supplied `SEN-{n}`, UUID, title, issue or branch with `atisbo_lookup`. If nothing is supplied, read `mode=work_queue view=executable` and let the user or the queue choose; never take work silently.
+2. **Read the two documents.** `atisbo_lookup mode=implementation_context solution_id=<id>` gives the Solution's problem, recorded decision (chosen approach, rejected alternatives, assumptions, constraints) and the coverage declaration template with the problem document's cases by id. The problem document: find it with `mode=knowledge` (scope claim) and read it with `mode=open ref=document://<id>`; it returns `problem_document` as data, its turn, and what the system already knows (counts, who is affected, earlier attempts, related Opportunities).
+3. **Lead with what is already decided.** The hypothesis and success criteria, the alternatives that lost and why, the cases covered and the ones left out, and the Outcome of an earlier attempt when there is one. Someone who does not know what was rejected re-proposes it. When the item has no recorded expectation, say so: that is a question for a person, not a gap to fill.
+4. **Pull the rest as the work needs it:**
+   - the evidence behind a case: open a cited piece with `mode=open ref=snippet://<id>` (up to 10 at once with `refs`), or page the Opportunity with `mode=get depth=evidence`;
+   - documents related to the Opportunity or the Solution: `mode=knowledge` with the scope and, for a topic, `query`; read one in full with `mode=open ref=document://<id>`;
+   - related and similar Opportunities: `related_claims` in `mode=get`, or `mode=similar_claims`;
+   - earlier attempts of the same problem: `mode=solutions` for the Opportunity;
+   - what was decided and why: `mode=decisions`; open one with `ref=decision:<id>`.
+5. Adapt what you report to the person in front of you: a product manager wants evidence, alternatives and open decisions; a designer wants the affected context, the observed behaviour and the constraints; an engineer wants the expected observable behaviour per case, constraints, prior decisions and risks.
+6. If the user explicitly asks you to take an **Active** item, assign it with `atisbo_decide mode=update_solution` and post one start comment that opens with a plain sentence or two (technical detail under a `## Detalle técnico` heading at the end). Hand control back to the user's own tools and conventions; do not create `spec.md`, plans or branches because a brief was requested.
 
 ## Guardrails
 
-- Never take Draft, In Review, Done, Canceled, snoozed, or already-owned work without explicit authorization.
-- Read the Living Document before opening many raw Signals; follow `snippet://` citations selectively.
-- Do not create `spec.md`, `plan.md`, task lists, branches, or code merely because the brief was requested.
-- Label missing information as a question, not a requirement.
+- Never take Draft, In Review, Done, Canceled, snoozed or already-owned work without explicit authorization.
+- Read the two documents before opening raw Signals; follow `snippet://` citations selectively.
+- Label missing information as a question, not as a requirement.
+- A hold or a dispatch is not part of reading. The brief is read-only.
 
-**Before and after.** You are reading what an Opportunity Decision recorded and, when an earlier attempt exists, what its Outcome concluded. You write nothing except an optional start comment — the work itself goes back through Handoff.
+**Before and after.** You read what `opportunity-discovery` and `solution-spec` wrote. The work then goes back through `handoff`, and `delivery-validation` checks it against the same cases.
 
 ## Result
 
-Return a role-adapted brief with Atisbo references, known decisions, contradictions, missing answers, current Backlog state, and ownership.
+Return a brief adapted to the role, with Atisbo references: the problem and its cases, what was decided and ruled out, what proves it, contradictions, the open questions and whose they are, and the item's current state and owner.

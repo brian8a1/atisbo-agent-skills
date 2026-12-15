@@ -18,6 +18,7 @@ Produce a workspace-level review agenda from Atisbo. Default to read-only; a rev
    - decisions required from humans;
    - Backlog work that is blocked, unowned, stale, or In Review;
    - contradictions or strategic misalignment;
+   - Opportunities with no complete problem document, and Solutions in Draft with no brief — the first two places the flow stops;
    - Done items awaiting measurement or showing new evidence;
    - launched work whose expectation was never recorded, and launched work whose Outcome was recorded without a next branch — both are places where the loop silently stopped.
 5. For every recommendation, cite the Atisbo entity or aggregate that supports it. Separate facts, interpretations, and proposed decisions.
@@ -28,7 +29,7 @@ Produce a workspace-level review agenda from Atisbo. Default to read-only; a rev
 - Respect the Backlog order returned by Atisbo. Do not reconstruct ranking with RICE.
 - Do not mutate priority, state, ownership, or strategy while preparing the review.
 - Do not state that "nothing changed" from an incomplete page; follow cursors when the requested scope requires it.
-- Move a specific choice to Opportunity Decision or a specific evidence correction to Signal Review.
+- Move a specific choice to Opportunity Decision, a specific evidence correction to Signal Review, and the work that an agent can advance to `work-queue`.
 
 ## Result
 
