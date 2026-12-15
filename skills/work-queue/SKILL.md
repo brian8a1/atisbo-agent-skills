@@ -10,13 +10,13 @@ The queue is the one ordered list of what to do next. Your job here is to read i
 
 ## Procedure
 
-1. Call `atisbo_orient` with `mode=snapshot` once, for the workspace and its strategy. Then `atisbo_lookup mode=work_queue view=executable`: what you can finish now; `held_items` names the live holds. Page with `next_cursor` and read the `completion` counts so you know how much there is.
+1. Call `atisbo_orient` with `mode=snapshot` once, for the workspace and its strategy. Then `atisbo_lookup mode=work_queue view=executable`: what you can finish now; `held_items` names the live holds. Opportunities that need a problem document, and attempts that came back, are listed separately in `view=propose` as `create_followup` rows: read that view too, or the discovery work never shows up. Page with `next_cursor` and read the `completion` counts so you know how much there is.
 2. Take the rows **in the order returned**. The order is Atisbo's evidence-weighted priority and the Backlog's manual rank. Never re-rank by effort, by what looks easy, or by RICE.
 3. Route each row by what it says it needs:
 
 | The row says | The next step |
 |---|---|
-| An Opportunity with no complete problem document, or one that came back after an attempt | `opportunity-discovery` |
+| `create_followup`, or an Opportunity with no complete problem document, or one that came back after an attempt | `opportunity-discovery` (do not create the follow-up Solution; it is opened from the Opportunity afterwards) |
 | `review_opportunity`: a single piece that waited past its window | read it; confirm or dismiss with a reason (`opportunity-discovery`, step 2) |
 | `write_brief`: a Solution with no brief | `solution-spec` |
 | `implement` or `continue` | `agent-dispatch` to take it, `backlog-brief` to load the context, then do the work, then `handoff` |
