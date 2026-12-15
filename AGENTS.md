@@ -48,7 +48,7 @@ one of them, it is deliberate — do not work around it by inventing parameters.
 
 ## Skills and when each one fires
 
-The eight skills in `skills/` are independent entry points into interactions a team already
+The nine skills in `skills/` are independent entry points into interactions a team already
 has — not a pipeline, and not a substitute for the user's own planning, design, coding,
 testing, or review tools.
 
@@ -57,6 +57,7 @@ testing, or review tools.
 | `signal-intake` | The user has feedback, interview notes, an incident, metric, or document that should become Atisbo evidence or reusable Knowledge |
 | `signal-review` | Evidence already captured needs classification, regrouping, splitting, combining, or a deal-breaker call |
 | `product-review` | A weekly, roadmap, or portfolio review needs what changed, what is blocked, and what awaits measurement |
+| `opportunity-discovery` | An Opportunity has no problem document, or one of an older form, or came back after an attempt, and someone is about to answer it |
 | `opportunity-decision` | Someone is choosing a response to one Opportunity and must leave the reasoning behind |
 | `backlog-brief` | Work is beginning on one Backlog item and needs its problem, evidence, decision, and constraints |
 | `agent-dispatch` | Someone asks what Backlog work a coding agent could take, before handing implementation over |

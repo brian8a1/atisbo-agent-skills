@@ -1,0 +1,41 @@
+---
+name: opportunity-discovery
+description: Investigate one Atisbo Opportunity until its problem is understood, then write its problem document. Use when an Opportunity has no problem document, has one of an older form, came back after an attempt, or the work queue says to write it — and before anyone creates a Solution for it. Decides first whether the problem is worth it; if it is not, closes it as noise with the reason.
+compatibility: Needs an Atisbo workspace connection over Streamable HTTP MCP (https://app.atisbo.dev/api/mcp) with a Bearer API key generated in the Atisbo app under Settings > Account > Connect agents. Requires network access. Reading the code of the product the Opportunity is about needs that repository.
+---
+
+# Understand an Opportunity before anyone answers it
+
+The problem document is not a form to fill. It is what is left on the page after you understood the problem. Atisbo checks its structure; it cannot check whether you understood. That part is this skill.
+
+## Procedure
+
+1. **Open the Opportunity.** Take it from the Work Queue (`atisbo_lookup mode=work_queue`) or from the user. Read it with `atisbo_lookup mode=claim`, then its document: find it with `mode=knowledge` (scope claim, doc_type living) and open it with `mode=open ref=document://<id>`. The open read gives you `problem_document` and `problem_turn` as data, and `known_by_system`: Evidence and account counts, who is affected, earlier attempts and related Opportunities. State those; never estimate them.
+2. **Decide whether it is worth it, before anything else.** Read the Evidence. If the problem does not exist, no longer happens, or does not matter to this team, close the Opportunity as noise with the reason (`atisbo_decide mode=triage`) and stop. A document for a problem that is not worth it is work nobody asked for.
+3. **Separate mixed problems first.** If the pieces describe different behaviours that need different answers, move them with `atisbo_decide mode=split_snippet` or `reassign_snippet` and write one document each. Two problems never share a document.
+4. **Investigate until you know.** Do all that applies:
+   - see it or reproduce it in production;
+   - read the code in the repository, and say what it does as behaviour;
+   - read the data and analytics Atisbo gives you (`atisbo_lookup`, `atisbo_analyze`), and the earlier attempts and Decisions;
+   - look for related Evidence and Opportunities;
+   - get any Evidence that is missing yourself.
+5. **Check everything you can still check before you write.** A count that moved, whether the other pieces share the cause, who launched a delivery, whether an earlier fix still reproduces. Never leave a findable gap in the text as "I did not check". What truly cannot be known yet becomes an unknown cause: what is missing, who can get it (`agent` or `person`) and what you tried. A choice only the team can make is a `person` question with the exact question, never a hole in the facts.
+6. **Write it** with `atisbo_decide mode=write_problem_document`, following that mode's usage notes:
+   - **Explanation, for a person, in prose and in the third person:** what the problem is and for whom; the characteristics and patterns of its cases, grouped by behaviour and never one line per report; how many people and accounts it touches, in the real counts you read; why it deserves attention; how it should behave. Say in words what you checked and what you inferred. Cite Evidence as `snippet://<id>`. No ids, paths, commits or code in it.
+   - **Cases:** each a different behaviour, with what defines it and its cause told as behaviour. The proof (file and line read, reproduction, query) goes in `checked`; if you could not prove it, point to an unknown cause instead. Dates, times and code names belong to the record, not to the case. A case that mentions an earlier fix says what that attempt addressed, never what should change.
+   - **Coverage:** every piece of Evidence placed in a case, set aside as a duplicate, or discarded with a reason.
+7. **Read it back** with `mode=open ref=document://<id>`. Confirm whose turn Atisbo reports. Read the explanation as the person who has never seen the Opportunity would: do the five answers — what it is, its cases, its reach, why it matters, how it should behave — appear without opening anything else?
+
+## Guardrails
+
+- Never write a solution, a plan or a change request. Describe what happens and how it should behave. Atisbo refuses a plan and says where.
+- Only a person accepts a cause without proof. Never reword an answered question or an accepted cause.
+- A write may have landed even when the connection dropped. Read the document back (`mode=open`) or probe `atisbo_lookup mode=receipts` before sending it again.
+- You never write the Opportunity's summary; it follows the document.
+- A deduplicated piece and a piece judged redundant do not count toward the reach the system reports: say that when your count differs from it.
+
+**Before and after.** `signal-review` leaves one problem per Opportunity; this skill leaves it understood. `opportunity-decision` then chooses a response, and an agent key cannot create a Solution on an Opportunity whose document is incomplete.
+
+## Result
+
+Return the Opportunity, the document or the noise reason, the turn Atisbo reports, what you checked and how, and the open questions with whose they are.

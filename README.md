@@ -21,6 +21,7 @@ Atisbo lives at [atisbo.dev](https://atisbo.dev). Agents connect through its MCP
 | `signal-intake` | Add interview notes, feedback, an incident, metric, or document | Signal, Knowledge, or Living Document evidence |
 | `signal-review` | Review evidence already captured | Correct classification and Opportunity grouping |
 | `product-review` | Prepare a weekly, roadmap, or backlog review | Read-only agenda with decisions and owner questions |
+| `opportunity-discovery` | Understand one Opportunity before anyone answers it | Problem document, or the Opportunity closed as noise with its reason |
 | `opportunity-decision` | Decide what to do about one Opportunity | Confirmed Decision and optional Solution in Backlog |
 | `backlog-brief` | Begin work on a SEN item, design, issue, or branch | Role-adapted context from its Living Document and evidence |
 | `agent-dispatch` | Give implementation work to a coding agent | Dispatched items with briefs, plus what still needs the human |
@@ -37,7 +38,8 @@ is worth knowing, because a step that skips its part leaves the next one guessin
 | Written by | What is written | Read by |
 |---|---|---|
 | `signal-intake` | evidence with its provenance | the pipeline, which clusters it into an Opportunity |
-| `signal-review` | corrected grouping and the segment split | `opportunity-decision`, to judge one problem instead of three |
+| `signal-review` | corrected grouping and the segment split | `opportunity-discovery`, to understand one problem instead of three |
+| `opportunity-discovery` | the problem document: explanation, cases with their cause, and every piece placed | `opportunity-decision`, which chooses a response to a problem that is understood |
 | `opportunity-decision` | hypothesis, success measure, the measure that must not get worse, and the rejected alternatives with their reasons | `agent-dispatch` before handing work over · `backlog-brief` when someone picks it up · `outcome` to grade against something that already existed |
 | `agent-dispatch` / `handoff` | the brief, the artifact, and whether the result is even measurable | `outcome`, which cannot close a loop nobody instrumented |
 | `outcome` | observed result, side effect checked, and the branch chosen next | `opportunity-decision`, when the branch is another solution or another problem |
@@ -54,6 +56,7 @@ result → the next branch, which reopens a decision rather than ending anything
 - `signal-intake` for new feedback, interviews, or metrics.
 - `signal-review` for evidence that needs classification or regrouping.
 - `product-review` before weekly, roadmap, and portfolio reviews.
+- `opportunity-discovery` before choosing a response, to understand the problem first.
 - `opportunity-decision` when choosing a response and recording why.
 - `backlog-brief` before continuing one Solution.
 - `agent-dispatch` to hand ready work to a coding agent and keep the rest.

@@ -1,6 +1,6 @@
 {
   "_comment": "Snapshot of the MCP facade modes, generated FROM THE PRODUCT REPO. Not the source of truth — the product is. Regenerate with scripts/refresh-mcp-contract.md when the product changes.",
-  "generated_at": "2026-08-19",
+  "generated_at": "2026-12-15",
   "generated_from": "senso-claude-code/src/lib/tools/registry.ts",
   "modes": {
     "_aliases": {
@@ -10,6 +10,14 @@
       },
       "atisbo_orient": {
         "workspace": "snapshot"
+      },
+      "atisbo_lookup": {
+        "claim": "get",
+        "solution": "get",
+        "node": "context",
+        "map": "maps",
+        "living_doc": "knowledge",
+        "attachments": "knowledge"
       }
     },
     "atisbo_analyze": [
@@ -27,6 +35,7 @@
     "atisbo_decide": [
       "triage",
       "rename_claim",
+      "write_problem_document",
       "delete_claim",
       "combine_claims",
       "reassign_snippet",
@@ -43,37 +52,56 @@
       "log_decision",
       "update_artefact_schedule",
       "create_solution_doc",
-      "confirm_deal_breaker",
-      "reject_deal_breaker",
-      "flag_deal_breaker",
+      "deal_breaker",
+      "declare_pm_exception",
       "delete_knowledge",
+      "set_knowledge_category",
       "set_claim_review_status",
+      "reset_claim_classification",
       "set_snippet_status",
-      "check_coverage"
+      "snooze_claim",
+      "claim_hold",
+      "agent_scope",
+      "check_coverage",
+      "mark_reviewed",
+      "validate_delivery",
+      "deliver",
+      "record_reach",
+      "confirm_work_group",
+      "reject_work_group",
+      "review_work_group",
+      "confirm_merge_suggestion",
+      "reject_merge_suggestion",
+      "confirm_evidence",
+      "mark_opportunity_reviewed",
+      "unmark_opportunity_reviewed"
     ],
     "atisbo_lookup": [
       "open",
       "resolve",
       "claims",
-      "claim",
+      "get",
       "similar_claims",
       "solutions",
-      "solution",
       "outcome_review",
       "similar_solutions",
       "work_queue",
       "orphans",
+      "signals",
+      "signal_placement",
+      "evidence_review",
+      "merge_suggestions",
+      "decisions",
       "maps",
-      "map",
-      "node",
       "context",
       "knowledge",
-      "living_doc",
-      "attachments",
       "accounts",
       "deal_breakers",
+      "work_groups",
       "doc_patch_context",
-      "implementation_context"
+      "implementation_context",
+      "deployment",
+      "receipts"
     ],
     "atisbo_map": [
       "apply",
