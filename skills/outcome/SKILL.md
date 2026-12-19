@@ -31,11 +31,11 @@ Close the loop only with observed evidence. Output such as a design, PR, merge, 
 
 ## When a shipped Solution did not cover every case
 
-A Solution can read Resolved or Waiting for result while a case of the problem document is still open. Nothing compares the two for you, so do it before trusting the state.
+A Solution can read Resolved or Waiting for result while a case of the problem document is still open. The document decides: writing it with the state of each case settles the Opportunity.
 
 1. **Prove the case is still open.** Check it against the version production serves. A case with no `state` is not proof of anything; a case marked `open` is a lead to verify.
-2. **Mark each case** in the problem document (`atisbo_decide mode=write_problem_document`): `closed` with the Solution that fixed it, or `open`.
-3. **Mark the delivery Partly worked, and only for the Opportunity that failed.** A Solution can cover several Opportunities. Which call to use depends on when you find out:
+2. **Mark each case** in the problem document (`atisbo_decide mode=write_problem_document`): `closed` with `closed_by` (the Solution or change that fixed it), or `open`. Send the state of every case; an `open` kept from an earlier version does not count. The write settles the Opportunity: every case closed → Resolved; some open after a delivery → Partly worked; none closed → Didn't work. Read `settlement` in the answer. If it was applied, go to step 5.
+3. **Without a problem document, or at launch, mark it Partly worked by hand, and only for the Opportunity that failed.** A Solution can cover several Opportunities. Which call to use depends on when you find out:
 
    | When | Call | Who goes back to Open to work |
    |---|---|---|
@@ -44,7 +44,7 @@ A Solution can read Resolved or Waiting for result while a case of the problem d
    | After launch, nothing was declared left out | `mode=record_outcome outcome=partial`, with the person's confirmation | Only the owner |
    | After launch, nothing was declared, and the one that failed is **not** the owner | Do not record `partial`: it would reopen the wrong Opportunity. Capture the evidence about the one that failed and tell the person | None until that evidence is judged |
 
-4. **An Outcome already recorded as Worked** is changed only when the person asks for it. The usual case is a success the system recorded by itself after 14 quiet days: silence is not proof that each case was fixed. Say in the note what it replaces; the earlier value stays in the history.
+4. **By hand, an Outcome already recorded as Worked** is changed only when the person asks for it. The usual case is a success the system recorded by itself after 14 quiet days: silence is not proof that each case was fixed. Say in the note what it replaces; the earlier value stays in the history.
 5. **Read the Opportunity back.** It reads Partly worked inside Open to work when that was its latest delivery and no other Solution is open or still waiting for its result. The other covered Opportunities keep their state.
 6. **Do not create the follow-up Solution.** The person opens it, for the open cases only; the Opportunity then reads In work.
 
