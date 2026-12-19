@@ -29,6 +29,25 @@ Close the loop only with observed evidence. Output such as a design, PR, merge, 
    Log the human's answer with `atisbo_decide` `mode=log_decision`, `decision_type=product_decision`, naming the branch and the reason. A `miss` without a recorded branch is indistinguishable from abandonment, and the pull toward "optimize" after any investment is the well-documented sunk-cost trap — name it when the evidence points elsewhere.
 10. Report the stored Outcome, the recorded next branch, and any reopened Opportunity or follow-up Decision indicated by newer Signals.
 
+## When a shipped Solution did not cover every case
+
+A Solution can read Resolved or Waiting for result while a case of the problem document is still open. Nothing compares the two for you, so do it before trusting the state.
+
+1. **Prove the case is still open.** Check it against the version production serves. A case with no `state` is not proof of anything; a case marked `open` is a lead to verify.
+2. **Mark each case** in the problem document (`atisbo_decide mode=write_problem_document`): `closed` with the Solution that fixed it, or `open`.
+3. **Mark the delivery Partly worked, and only for the Opportunity that failed.** A Solution can cover several Opportunities. Which call to use depends on when you find out:
+
+   | When | Call | Who goes back to Open to work |
+   |---|---|---|
+   | At launch | `mode=update_solution lifecycle=LAUNCHED` with `criteria_left_out: ["[followup:<opportunity id>] <criterion>"]` and `criteria_left_out_reason` | Only the Opportunities named. With `[followup]` and no id, the owner |
+   | After launch, the criterion was declared left out, no Outcome yet | `mode=update_solution` without `lifecycle`, same marker, quoting the criterion exactly | Only the Opportunities named |
+   | After launch, nothing was declared left out | `mode=record_outcome outcome=partial`, with the person's confirmation | Only the owner |
+   | After launch, nothing was declared, and the one that failed is **not** the owner | Do not record `partial`: it would reopen the wrong Opportunity. Capture the evidence about the one that failed and tell the person | None until that evidence is judged |
+
+4. **An Outcome already recorded as Worked** is changed only when the person asks for it. The usual case is a success the system recorded by itself after 14 quiet days: silence is not proof that each case was fixed. Say in the note what it replaces; the earlier value stays in the history.
+5. **Read the Opportunity back.** It reads Partly worked inside Open to work when that was its latest delivery and no other Solution is open or still waiting for its result. The other covered Opportunities keep their state.
+6. **Do not create the follow-up Solution.** The person opens it, for the open cases only; the Opportunity then reads In work.
+
 ## Guardrails
 
 - Do not infer impact from completion, launch, adoption anecdotes, or the absence of complaints.
