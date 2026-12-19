@@ -33,6 +33,8 @@ Close the loop only with observed evidence. Output such as a design, PR, merge, 
 
 A Solution can read Resolved or Waiting for result while a case of the problem document is still open. The document decides: writing it with the state of each case settles the Opportunity.
 
+A delivery already does this for what it can prove: it closes the cases its Solution declared covered and its receipt verified, and the Opportunity reads Partly worked when one stays open. Use the steps below when production says something else.
+
 1. **Prove the case is still open.** Check it against the version production serves. A case with no `state` is not proof of anything; a case marked `open` is a lead to verify.
 2. **Mark each case** in the problem document (`atisbo_decide mode=write_problem_document`): `closed` with `closed_by` (the Solution or change that fixed it), or `open`. Send the state of every case; an `open` kept from an earlier version does not count. The write settles the Opportunity: every case closed → Resolved; some open after a delivery → Partly worked; none closed → Didn't work. Read `settlement` in the answer. If it was applied, go to step 5.
 3. **Without a problem document, or at launch, mark it Partly worked by hand, and only for the Opportunity that failed.** A Solution can cover several Opportunities. Which call to use depends on when you find out:
